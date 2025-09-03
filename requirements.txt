@@ -1,0 +1,25 @@
+# Core dependencies
+fastapi==0.95.2
+uvicorn==0.22.0
+pydantic==1.10.7
+pyyaml==6.0.1
+python-dateutil==2.8.2
+pytz==2023.3
+pymodbus==3.5.4
+aiofiles==23.1.0
+
+# Hardware-specific (comment out unused)
+RPi.GPIO==0.7.1      # For Raspberry Pi
+Jetson.GPIO  # For Jetson
+#pyRock-gpio==1.2.0   # For Rock Pi
+
+# Production
+gunicorn==20.1.0
+uvloop==0.17.0
+httptools==0.5.0
+
+# Development
+pytest==7.3.1
+pytest-asyncio==0.21.0
+httpx==0.24.1
+python-dotenv==1.0.0

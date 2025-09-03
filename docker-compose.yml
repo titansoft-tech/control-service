@@ -1,0 +1,27 @@
+services:
+  control-api:
+    build: .
+    ports:
+      - "8002:8002"
+    environment:
+      - PYTHONPATH=/app/src
+    restart: always
+    privileged: true  # Required for GPIO access
+    cap_add:
+      - SYS_RAWIO  # Needed for hardware access
+    networks:
+      - backend_network
+    deploy:
+      resources:
+        limits:
+          memory: 60M
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+networks:
+  backend_network:
+    driver: bridge
